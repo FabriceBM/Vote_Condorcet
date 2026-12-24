@@ -65,7 +65,7 @@ The scripts are in `../simulations/python/`. Run them from the repository root.
     - Condorcet, Smith and Pareto consistency;
     - Schulze path strengths;
     - textbook examples;
-    - Propositions 4–7.
+    - Propositions 4–7 and 9 (preference approval voting, `pav`), and the clone profile of Proposition 9(iii).
 - **`cultures.py`** (the random electorates): spatial, polarised, impartial and 1D. It covers open proposals,
   veto tolerances, grades and clones.
 - **(a) `experiments.py`** (the Monte Carlo study):
@@ -75,15 +75,20 @@ The scripts are in `../simulations/python/`. Run them from the repository root.
     - Black's median voter;
     - Proposition 2(i);
     - the consistency of the measures.
-- **(b) `examples.py`** (the worked examples E1–E4): writes the table `examples`. `--check` tests the winners
+- **(b) `examples.py`** (the worked examples E1–E5): writes the table `examples`. `--check` tests the winners
   stated in Section 6.4.
 - **(c) `figures.py`**: builds `fig_theta` (and its French version `fig_theta_fr`) and `fig_deadlock` from
   the CSV tables (PDF, plus a PNG preview).
 - **(d) `key_numbers.py`**: writes the headline numbers as LaTeX macros, `key_numbers_en.tex` and
   `key_numbers_fr.tex`, for the executive summaries in `../summaries/`.
+- **(e) `fetch_data.py`**: downloads the Debian ballots of PrefLib at a pinned commit into `../data/raw/`
+  (not committed; GPL v3) and checks them by SHA-256. Register: `../data/README.md`.
+- **(f) `real_ballots.py`** (the real ballots, §7.3): writes the tables `real_ballots` and `real_vetoes`.
+  `--check` tests the files against their checksums, PrefLib's metadata and PrefLib's reading of unranked
+  options (`../data/checks.md`). Run it as `python3 -I`: the files are downloaded data.
 
 The notebook `../simulations/notebooks/simulation_walkthrough.ipynb` runs the same modules step by step:
-Example E1 by hand, the four worked examples, flooding, one simulated election drawn, then Tables 5, 10 and 11
+Example E1 by hand, the five worked examples, flooding, one simulated election drawn, then Tables 5, 12 and 13
 recomputed from the same seeds (it checks that they equal the note's), and the checks of the code. It
 imports the scripts rather than copying them, and runs in under a minute.
 

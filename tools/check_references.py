@@ -6,7 +6,10 @@ For each entry:
     without a DOI    a Crossref bibliographic search (title, first author), then OpenAlex if Crossref finds
                      nothing close; a match proposes a DOI;
     books with lccn  the Library of Congress catalogue record (www.loc.gov/item/<lccn>/?fo=json): title,
-                     year, publisher, and every person the record names must be an author of the entry;
+                     year, publisher, and every person the record names must be an author of the entry; a
+                     DOI of the book, if any, must resolve (the record, not Crossref, fixes the edition);
+    DataCite DOIs    for DOIs Crossref does not register, such as arXiv's (10.48550/arXiv...), the DataCite
+                     record (api.datacite.org): title, authors, year;
     EU law (celex)   the record of the EU Publications Office (SPARQL endpoint): English title, date, Official
                      Journal series and number; with pdftotext installed, the page cited in the entry must carry
                      the article cited;
@@ -139,7 +142,20 @@ def check_doi(key, e):
     doi = e["doi"].strip()
     code, body, _ = get("https://api.crossref.org/works/" + urllib.parse.quote(doi))
     if code != 200:
-        # not a Crossref DOI (e.g. DataCite): fall back to OpenAlex
+        # not a Crossref DOI: DataCite registers arXiv's (10.48550/arXiv...), then OpenAlex
+        code3, body3, _ = get("https://api.datacite.org/dois/" + urllib.parse.quote(doi))
+        if code3 == 200:
+            a = json.loads(body3)["data"]["attributes"]
+            r = {"title": (a.get("titles") or [{}])[0].get("title", ""), "venue": "", "volume": "", "issue": "",
+                 "page": "", "doi": doi, "type": a.get("types", {}).get("resourceTypeGeneral", ""),
+                 "surnames": [norm(x.get("familyName") or x.get("name", "")).split()[-1]
+                              for x in a.get("creators", []) if norm(x.get("familyName") or x.get("name", ""))],
+                 "years": {int(a["publicationYear"])} if a.get("publicationYear") else set()}
+            rcode, _, final = resolve(doi)
+            d = compare(e, r)
+            if rcode not in (200, 301, 302, 303, 307, 308, 403):
+                d.append(("doi.org", doi, f"HTTP {rcode}", "major"))
+            return status_of(d), d, {**r, "source": "DataCite (DOI)", "resolves": final}
         code2, body2, _ = get("https://api.openalex.org/works/doi:" + urllib.parse.quote(doi))
         if code2 != 200:
             return "doi not found", [], {"doi": doi}
@@ -285,6 +301,11 @@ def check_loc(key, e):
     words = [w for w in norm(e.get("publisher", "")).split() if len(w) >= 5]
     if words and not set(words) & set(norm(published).split()):
         d.append(("publisher", detex(e["publisher"]), published, "minor"))
+    if e.get("doi"):                    # the record fixes the edition; the DOI must still resolve
+        rcode, _, _ = resolve(e["doi"].strip())
+        if rcode not in (200, 301, 302, 303, 307, 308, 403):
+            d.append(("doi.org", e["doi"], f"HTTP {rcode}", "major"))
+        r["doi"] = e["doi"].strip()
     return status_of(d), d, r
 
 
@@ -359,10 +380,10 @@ def main():
             status, d, r = check_repository(k, e)
         elif e.get("celex"):
             status, d, r = check_eu(k, e)
+        elif e.get("lccn"):                # a book: the Library of Congress record fixes the edition
+            status, d, r = check_loc(k, e)
         elif e.get("doi"):
             status, d, r = check_doi(k, e)
-        elif e.get("lccn"):
-            status, d, r = check_loc(k, e)
         elif arxiv:
             status, d, r = check_arxiv(k, e, arxiv.group(1))
         else:

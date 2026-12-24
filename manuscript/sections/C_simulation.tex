@@ -47,16 +47,20 @@ random order among themselves, and grades and vetoes them as the original. A clo
 counts as the original.
 
 \paragraph{Reproducibility and checks.} Every election is drawn from its own seed, so results do not
-depend on the number of processes; \texttt{experiments.py} writes all tables in a few minutes on four cores. Three scripts check the code:
+depend on the number of processes; \texttt{experiments.py} writes all tables in a few minutes on four cores. Four scripts check the code and the data:
 \begin{itemize}
   \item \texttt{voting.py --check}: the max-flow test of the proportional veto core against its
   definition; Condorcet consistency, Smith consistency and Pareto optimality of Schulze, Split Cycle and
   Ranked Pairs; the Schulze path strengths against an enumeration of paths; textbook examples; and
-  Propositions~\ref{prop:decisive}--\ref{prop:qvc-clones} on random profiles;
+  Propositions~\ref{prop:decisive}--\ref{prop:qvc-clones} and~\ref{prop:pav} on random profiles, and the clone
+  profile of Proposition~\ref{prop:pav}(iii);
   \item \texttt{experiments.py --check}: the probability of a Condorcet winner under the impartial
   culture with 1,001 voters against the limits for three to five options; the median-voter result in one
   dimension \citep{Black1948}; Proposition~\ref{prop:gridlock}(i); and the consistency of the measures;
-  \item \texttt{examples.py --check}: the winners stated in Section~\ref{sec:examples}.
+  \item \texttt{examples.py --check}: the winners stated in Section~\ref{sec:examples};
+  \item \texttt{real\_ballots.py --check}: the Debian files of Section~\ref{sec:real} against their pinned
+  checksums, PrefLib's metadata (voters, options, distinct ballots, Condorcet winner) and PrefLib's own
+  reading of unranked options (\texttt{data/checks.md}).
 \end{itemize}
 
 \input{../../outputs/tables/perf_impartial}

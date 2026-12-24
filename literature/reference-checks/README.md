@@ -1,11 +1,23 @@
 # Reference checks
 
-Has the bibliography of the note (`../../manuscript/references.bib`, 98 entries) been verified, and how?
+Has the bibliography of the note (`../../manuscript/references.bib`, 107 entries since Dec. 2026) been verified, and how?
 
 | File | Check |
 |---|---|
 | `2026-10-21_web-search.md` | First check, by two agents through web search: publisher pages, RePEc, JSTOR listings, repositories. The official databases (Crossref, doi.org) were blocked at the time, so fields that could not be confirmed were flagged with `verify` |
 | `2026-10-22_official-records.md`, `.csv` | Second check, against the official records. Written by `../../tools/check_references.py`. Each entry is compared, on title, authors, year, journal, volume, issue and pages, with: its Crossref record (by DOI, or found by search), tested at doi.org; for books without a DOI, the Library of Congress catalogue record (by LCCN); for the EU Treaty, the record and the Official Journal of the EU Publications Office (by CELEX number); for two articles in journals without an online record, the record of the author's institutional repository; arXiv or the document's own page for preprints and web documents |
+
+## Third check and DOI sweep (24 Dec. 2026)
+
+| File | Check |
+|---|---|
+| `2026-12-24_doi-sweep.md` | The 13 entries that had no DOI, searched in Crossref, DataCite and OpenAlex: 3 DOIs added (two arXiv preprints, Buchanan & Tullock), 2 found for other editions and not added, Moulin (1983) has chapter DOIs only, the rest have none. Also the 9 entries added in December, and leads not yet added |
+| `2026-12-24_official-records.md`, `.csv` | All 107 entries against their official records, by `../../tools/check_references.py`, which now also reads DataCite for arXiv DOIs and checks that the DOI of a book with a Library of Congress record resolves |
+
+**Result:** 79 match and 21 minor, as in October plus the new entries. The 5 entries confirmed by hand in
+October are flagged again for the same reasons (table below). Two web documents could not be reached from
+the cloud environment of that day: RFC 7282 (www.rfc-editor.org) and the Debian constitution
+(www.debian.org). Both were confirmed in October; nothing suggests they changed.
 
 ## Result of the second check (22 Oct. 2026)
 

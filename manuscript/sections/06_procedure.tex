@@ -88,9 +88,12 @@ than $\theta n$ voters veto it.
 exact ties.
 \end{proposition}
 
-The proofs are in Appendix~\ref{app:proofs}; the code checks Propositions~\ref{prop:decisive}--\ref{prop:qvc-clones} on random profiles
-(Appendix~\ref{app:simulation}). The guarantees have a price, which is the subject of the
-last result.
+Propositions~\ref{prop:decisive}--\ref{prop:qvc-clones} follow almost directly from the definition and
+from the properties of the Schulze method \citep{Schulze2011}; we state them because they are the
+guarantees on which a group that adopts the procedure can rely. The proofs are in
+Appendix~\ref{app:proofs}; the code checks Propositions~\ref{prop:decisive}--\ref{prop:qvc-clones} on random
+profiles (Appendix~\ref{app:simulation}). The guarantees have a price, which is the subject of the next
+result.
 
 \begin{proposition}[Strategic blocking]\label{prop:blocking}
 Under \QVC($\theta$), any coalition of at least $\theta n$ voters can make any option inadmissible by
@@ -110,9 +113,33 @@ veto core avoids the problem, since it is defined as the set of options no coali
 proportional veto power \citep{Moulin1981,Moulin1982}, but it fails independence of clones
 (Proposition~\ref{prop:pvc-clones}), which H1 makes essential.
 
+\paragraph{The closest rule in the literature.} Preference approval voting (Section~\ref{sec:hybrid}) uses
+the same ballot, with the acceptability line read as an approval line.
+
+\begin{proposition}[\QVC(1/2) and preference approval voting]\label{prop:pav}
+Read each voter's acceptable options as the options they approve, and let $M$ be the set of options
+approved by more than half of the voters.
+(i) The admissible options of \QVC(1/2) are those of $M$. If $M$ has at most one option, or has a
+Condorcet winner, \QVC(1/2) and preference approval voting elect the same option, up to the breaking of
+exact ties.
+(ii) Otherwise \QVC(1/2) elects within the Smith set of $M$, while preference approval voting elects the
+most approved option of $M$, which can lie outside that Smith set.
+(iii) Preference approval voting is not independent of clones, even when clones share the veto marks of
+their original (Definition~\ref{def:clones}).
+\end{proposition}
+
+\QVC(1/2) is thus preference approval voting with a Condorcet completion in place of an approval count,
+and \QVC($\theta$) with $\theta < 1/2$ raises the approval line to a supermajority of $1-\theta$, which is
+what protects a minority: in Example~E1, preference approval voting elects $A$, which the 49\% minority
+vetoes, as \QVC(1/2) does. Part~(iii) strengthens Proposition~11 of \citet{Kamwa2023}, whose clones are
+approved differently from their original. In Example~E5 the approval count elects an option that each
+option of the cycle beats; \QVC(1/3) elects it too, but because each of the others is vetoed by a third
+of the voters, not because it is the most approved.
+The code checks Proposition~\ref{prop:pav} on random profiles, and its counterexample in (iii).
+
 \subsection{Worked examples}\label{sec:examples}
 
-Table~\ref{tab:examples} applies nine rules to four small profiles.
+Table~\ref{tab:examples} applies ten rules to five small profiles.
 
 \input{../../outputs/tables/examples}
 
@@ -129,10 +156,17 @@ Table~\ref{tab:examples} applies nine rules to four small profiles.
   Schulze breaks the weakest link and elects $A$. With $\theta = 1/4$ every option is vetoed by about a
   third of the voters, so \QVC\ falls back on the least-vetoed option, $B$; with $\theta = 1/3$, $C$ (35
   vetoes) is excluded and $A$ wins. Unanimity keeps the status quo $C$, since neither proposal is
-  preferred to it by everyone.
+  preferred to it by everyone. Preference approval voting finds all three options approved by a majority
+  and in a cycle, and elects the most approved, $B$.
   \item \textbf{E4, the status-quo trap.} One voter prefers the status quo to everything and vetoes both
   proposals. Unanimity keeps the status quo against 99 voters; \QVC\ elects $X$, since one veto is far
   below any blocking quota.
+  \item \textbf{E5, approval against majority.} Three blocs of three voters form a cycle,
+  $A \succ B \succ D \succ A$, each link by 6 to 3; every voter ranks $C$ third and vetoes only their last
+  option. Everyone accepts $C$, yet $A$, $B$ and $D$ each beat it by 6 to 3. Preference approval voting
+  elects $C$, the most approved option; so does \QVC\ with $\theta \le 1/3$, since each other option is
+  vetoed by a third of the voters. \QVC(1/2) and Schulze stay within the cycle, where the three options
+  tie, and the tie-break gives $A$ (Proposition~\ref{prop:pav}(ii)).
 \end{itemize}
 
 \subsection{Choosing the quota and the details}\label{sec:theta}
