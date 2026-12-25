@@ -47,7 +47,7 @@ from concept_map import detex, read_bib, split_authors            # noqa: E402
 
 BIB = "manuscript/references.bib"
 OUT_DIR = "literature/reference-checks"
-UA = "Vote_Condorcet reference check (https://github.com/FabriceBM/Vote_Condorcet)"
+UA = "reference-check/1.0 (bibliography verification script)"   # generic: no project or person
 WEB = {   # web documents: url, text the page must contain
     "Resnick2014rfc7282": ("https://www.rfc-editor.org/rfc/rfc7282.txt", "On Consensus and Humming in the IETF"),
     "Debian2024constitution": ("https://www.debian.org/devel/constitution", "Constitution for the Debian Project"),

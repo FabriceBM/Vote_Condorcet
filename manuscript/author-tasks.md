@@ -24,6 +24,7 @@ draft v0.1 to a version that can be circulated. Tick tasks off in the pull reque
 | [x] | Check that Debian's 3:1 ratio for constitutional amendments is unchanged in constitution v1.9 | Confirmed on debian.org, 22 Oct. 2026: "Amend this constitution, provided they agree with a 3:1 majority"; default option "None of the above"; quorum 3Q |
 | [ ] | Proofread the propositions and proofs (Appendix A), in particular Proposition 2(ii), Lemma 10 and the new Proposition 9 | |
 | [ ] | Check the Debian files against Debian's official results, 2003 and 2006 first: their Condorcet winners may carry the wrong names (`../data/checks.md`, check 7). Needs www.debian.org in the environment, or a check by hand | www.debian.org/vote/ |
+| [ ] | Read the 24 tier-A papers of the literature review of 25 Dec. 2026 and decide which to cite (options at its end). First: Kizilkaya & Kempe (2025), for θ and §8.3; Camps, Mora & Saümell (2014) and García-Lapresta & Martínez-Panero (2025), for the novelty of Proposition 9 | `../literature/reviews/2026-12-25_review.md` |
 | [ ] | Read in full the prior work added in Dec. 2026: Ianovski & Kondratev, arXiv v4 (its Proposition 15 answers the old open question of §8.3), Dong et al. (2026), Kamwa (2023), Brams & Sanver (2009) | `../literature/reference-checks/2026-12-24_doi-sweep.md` |
 
 ## 3. Extensions, by value
