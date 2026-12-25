@@ -23,6 +23,7 @@ draft v0.1 to a version that can be circulated. Tick tasks off in the pull reque
 | [ ] | Check the characterisation of Majority Judgment as monotonic, and the Monotonic column of Table 3 for fallback bargaining and the majoritarian compromise | Balinski & Laraki (2011), Felsenthal (2012) |
 | [x] | Check that Debian's 3:1 ratio for constitutional amendments is unchanged in constitution v1.9 | Confirmed on debian.org, 22 Oct. 2026: "Amend this constitution, provided they agree with a 3:1 majority"; default option "None of the above"; quorum 3Q |
 | [ ] | Proofread the propositions and proofs (Appendix A), in particular Proposition 2(ii), Lemma 10 and the new Proposition 9 | |
+| [ ] | Look up Regenwetter et al. (2006) on Cambridge Core in a browser: does the book have a DOI? Its site blocks automated searches (`../literature/reference-checks/2026-12-24_doi-sweep.md`) | www.cambridge.org |
 | [ ] | Check the Debian files against Debian's official results, 2003 and 2006 first: their Condorcet winners may carry the wrong names (`../data/checks.md`, check 7). Needs www.debian.org in the environment, or a check by hand | www.debian.org/vote/ |
 | [ ] | Read in full the prior work added in Dec. 2026: Ianovski & Kondratev, arXiv v4 (its Proposition 15 answers the old open question of §8.3), Dong et al. (2026), Kamwa (2023), Brams & Sanver (2009) | `../literature/reference-checks/2026-12-24_doi-sweep.md` |
 
