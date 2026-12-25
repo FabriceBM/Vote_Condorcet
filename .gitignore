@@ -42,3 +42,6 @@ Thumbs.db
 
 # ---- Licensed material: never committed, the repository is public (see literature/README.md) ----
 literature/private/
+
+# ---- Downloaded data: fetched again by simulations/python/fetch_data.py, never committed (see data/README.md) ----
+data/raw/

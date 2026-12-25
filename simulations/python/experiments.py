@@ -35,7 +35,7 @@ REPS = {"perf": 2000, "manip": 500, "clones": 1000, "theta": 1000, "theta_manip"
 SCRIPT = "simulations/python/experiments.py"
 SOURCE = "Monte Carlo simulation, cultures of \\texttt{cultures.py}, rules of \\texttt{voting.py}"
 GROUPS = [["Plurality", "IRV", "Borda", "Copeland", "Minimax", "Schulze", "Ranked Pairs", "Split Cycle"],
-          ["Approval", "Majority Judgment"],
+          ["Approval", "Majority Judgment", "PAV"],
           ["Fallback", "Fallback (impasse)", "Majoritarian compromise", "Sequential veto"],
           ["Unanimity", "PVC + Schulze", "QVC individual", "QVC 10%", "QVC 25%", "QVC 33%", "QVC 50%"]]
 assert sorted(sum(GROUPS, [])) == sorted(RULES)

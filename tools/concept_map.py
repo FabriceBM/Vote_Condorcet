@@ -38,7 +38,7 @@ FONT = "Arial"
 BLUE, LIGHT, GREY = "2A78D6", "EAF2FC", "D9D9D9"
 SECTION_LABEL = {"01": "§1 Introduction", "02": "§2 Setting", "03": "§3 Limits", "04": "§4 Veto literature",
                  "05": "§5 Aggregation", "06": "§6 Procedure", "07": "§7 Simulation", "08": "§8 Discussion",
-                 "09": "§9 Conclusion", "A": "App. A Proofs", "B": "App. B Algorithms", "C": "App. C Simulation"}
+                 "09": "§9 Conclusion", "10": "Declarations", "A": "App. A Proofs", "B": "App. B Algorithms", "C": "App. C Simulation"}
 
 # ---------------------------------------------------------------------------------------------------------
 #  Bibliography

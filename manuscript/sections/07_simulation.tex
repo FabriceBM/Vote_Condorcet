@@ -72,6 +72,9 @@ changes the outcome of Schulze, Ranked Pairs, Split Cycle or \QVC\ (Table~\ref{t
 that of Borda's rule in 14--24\% of elections (teaming), of fallback bargaining in 25--36\%, of the
 majoritarian compromise in 23--52\%, of sequential vetoes in 68--82\%, and of the proportional veto core
 in up to 54\%. Cloning the winner defeats it under plurality in 94--100\% of elections (vote splitting).
+Preference approval voting (PAV, with the veto line as its approval line) elects the Condorcet winner as
+often as \QVC(1/2), but cloning its winner changes its outcome in 2.5--5.2\% of elections, the failure of
+Proposition~\ref{prop:pav}(iii).
 
 \input{../../outputs/tables/clones}
 
@@ -108,12 +111,46 @@ recommended quota, $\theta = 1/3$. Values in Table~\ref{tab:theta_sweep}.}{Monte
 \texttt{experiments.py}; \texttt{figures.py}.}
 \end{figure}
 
+\subsection{Real ballots: eight Debian votes}\label{sec:real}
+
+Debian, which counts its votes by the Schulze method, publishes its ballots, and PrefLib
+\citep{MatteiWalsh2013} distributes those of seven elections of the Project Leader (2002--2012) and of
+the vote on the project's logo: 143 to 504 voters and 3 to 8 candidates. Every ballot also ranks a default
+option, None Of The Above (Further Discussion in the logo vote), which we use as the acceptability line: a
+voter vetoes the candidates they do not rank strictly above it. The default is the status quo and is never
+vetoed, so \QVC\ never falls back; it elects the default when every candidate is excluded. Two caveats
+apply. The voters drew their line knowing that it gave them no power to block, so the data show how often
+a quota would bind on sincere lines, not how voters would use a veto that counts. And the winners in the
+PrefLib files have not yet been checked against Debian's official results (\texttt{data/checks.md}).
+
+\input{../../outputs/tables/real_ballots}
+
+Table~\ref{tab:real_ballots} gives the winner of each rule. Every vote has a Condorcet winner, which
+Schulze elects, and \QVC\ with $\theta = 1/3$ or $1/2$ elects it in all eight. With $\theta = 1/4$ the
+quota binds: in 2005 it excludes the Condorcet winner, vetoed by exactly a quarter of the voters, and
+elects the runner-up; in 2007 and in the logo vote every candidate is vetoed by at least a quarter, and the
+default stays. Unanimity would have kept the default in all eight votes, since no candidate was
+acceptable to every voter, and fallback bargaining, which needs an option ranked high on every ballot,
+elects it in six. Preference approval voting and the proportional veto core with Schulze agree with
+Schulze throughout; plurality picks another candidate in two votes, approval voting in one.
+
+\input{../../outputs/tables/real_vetoes}
+
+Table~\ref{tab:real_vetoes} shows why. The Condorcet winner is vetoed by 4--9\% of the voters in four
+leader elections, but by 18--27\% in the other three and in the logo vote; in 2007 and in the logo vote it
+is also the least-vetoed candidate. A third leaves a margin of six points or more on these ballots, a
+quarter does not. Under the weak line, which counts a candidate left unranked like the default as
+acceptable, the winner is vetoed by at most 21\% of the voters, and $\theta = 1/4$ too would elect it in
+all eight votes (Proposition~\ref{prop:condorcet-admissible}): the verdict on $\theta = 1/4$ depends on how
+unranked candidates are read, the verdict on $\theta = 1/3$ does not.
+
 \subsection{What the simulation does not show}
 
 The cultures are stylised: two dimensions, Euclidean preferences, a fixed tolerance for vetoes, and a
 proposal process with no deliberation. The manipulation study gives full information to the coalition
 and only counts three strategies, so it bounds manipulability from below; it does not model the
 safeguards of Section~\ref{sec:safeguards}, which act on the willingness to veto strategically rather
-than on the counting rule. Ballots from real assemblies, for instance from the PrefLib library
-\citep{MatteiWalsh2013}, would test the conclusions on observed preferences; Debian's published ballots
-would be a natural start.
+than on the counting rule. Section~\ref{sec:real} is a first test on real ballots, with two limits: its
+eight votes all have a Condorcet winner, and its veto marks are inferred from the default option rather
+than cast as vetoes. Debian's general resolutions, which often set several proposals against each other,
+would be the next step.

@@ -85,3 +85,24 @@ order $o_j \pref o_{j+1} \pref \dots \pref o_{j-1}$ (indices modulo $m$) and vet
 option is admissible. Whatever the winner $w = o_k$, every bloc except bloc $k$ prefers $o_{k-1}$ to $w$:
 a coalition of $(m-1)n/m \ge \theta n$ voters prefers another option and can make $w$ inadmissible by
 vetoing it, while the other options stay admissible. \hfill$\square$
+
+\paragraph{Proposition~\ref{prop:pav}.}
+An option is vetoed by fewer than $n/2$ voters if and only if more than $n/2$ approve it, so the
+admissible set of \QVC(1/2) is $M$. (i) If $M$ is empty, every option is vetoed by at least $n/2$ voters;
+\QVC(1/2) falls back on the least-vetoed options, which are the most approved, and Schulze chooses among
+them, while preference approval voting elects a most approved option. If $M = \{x\}$, \QVC(1/2) elects
+$x$, which, as the only option approved by more than $n/2$ voters, is also the approval winner. If
+$|M| \ge 2$ and $M$ has a Condorcet winner, both rules elect it (Proposition~\ref{prop:condorcet-admissible}).
+In each case the two rules can differ only in how they break exact ties. (ii) If $|M| \ge 2$ and $M$ has
+no Condorcet winner, \QVC(1/2) elects within the Smith set of $M$ (Proposition~\ref{prop:condorcet-admissible})
+and preference approval voting elects a most approved option of $M$. In Example~E5, $M$ holds all four
+options, its Smith set is $\{A, B, D\}$, and the most approved option is $C$. (iii) Four voters rank
+$A \succ B$ and approve both; three rank $B \succ A$ and approve only $B$. Both options are approved by a
+majority and $A$ beats $B$ by 4 to 3, so both rules elect $A$. Replace $A$ by three clones $A_1, A_2, A_3$
+that keep its approval marks and its place in every ranking, ordered among themselves as follows: three
+voters (two of the first group, one of the second) rank them $A_1 \succ A_2 \succ A_3$, two (one of each
+group) $A_2 \succ A_3 \succ A_1$, and two (one of each group) $A_3 \succ A_1 \succ A_2$. Then $A_1$ beats
+$A_2$ and $A_2$ beats $A_3$ by 5 to 2, $A_3$ beats $A_1$ by 4 to 3, and each clone beats $B$ by 4 to 3.
+All four options are approved by a majority and none beats all the others, so preference approval voting
+elects the most approved, $B$: adding clones of the winner has moved the outcome outside the set of
+clones. \QVC(1/2) elects within the Smith set $\{A_1, A_2, A_3\}$, a clone of $A$. \hfill$\square$

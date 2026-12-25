@@ -34,3 +34,4 @@ C32,Evaluating rules with simulations and data,"Comparing rules on random cultur
 C33,"Communication, accountability and experiments in committees","Laboratory and theoretical work on how deliberation, communication and responsibility for one's vote change committee outcomes.","4.1, 6.6, 8"
 C34,Veto budgets and storable votes,"A limited stock of votes or vetoes across decisions, spent where members care most; a safeguard against routine blocking.","6.6, 8.2"
 C35,Delegation in veto bargaining,"Under incomplete information, the best use of a veto player can be to let them choose within an interval fixed in advance.",4.2
+C36,Rankings with an approval line,"Ballots that combine a ranking and an approval (acceptability) line: preference approval voting, fallback voting, threshold concepts of collective consent. QVC(1/2) is preference approval voting with a Condorcet completion; following the majority on both rankings and approvals is impossible.","4.5, 6.3, 7.2"

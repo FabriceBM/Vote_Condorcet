@@ -9,7 +9,8 @@ The sources of the note, grouped by theme, with how each is used.
   [`../manuscript/references.bib`](../manuscript/references.bib).
 - **How they were checked.** First by web search (21 Oct. 2026), then against the official records: Crossref, doi.org,
   the Library of Congress catalogue, the EU Publications Office, institutional repositories, arXiv and the
-  publishers' pages, and JSTOR by hand for Kemeny (1959) (22 Oct. 2026). All 98 are confirmed. See
+  publishers' pages, and JSTOR by hand for Kemeny (1959) (22 Oct. 2026). All 98 are confirmed. The 9
+  entries added in Dec. 2026 were checked the same way, with a sweep for missing DOIs (24 Dec. 2026). See
   [`reference-checks/README.md`](reference-checks/README.md).
 
 ## Starting point
@@ -21,6 +22,17 @@ The sources of the note, grouped by theme, with how each is used.
 | `reference-checks/` | Two checks of all 98 entries: by web search (21 Oct. 2026; it also answers content questions on the proportional veto core, Debian's counting rules, RFC 7282, TEU art. 16(4), Split Cycle and others), then against the official records (22 Oct. 2026, `../tools/check_references.py`). [`README.md`](reference-checks/README.md) gives the result: no entry is fabricated; 3 entries keep a flagged field |
 
 ## By theme (key: use in the note)
+
+**Rankings with an approval line; collective consent** (added Dec. 2026)
+- `BramsSanver2009`, `Kamwa2019PAV`, `Kamwa2023`, `KrugerSanver2021`: §4.5 and Prop. 9, preference approval
+  voting, the closest rule to QVC(1/2), and the impossibility of following the majority on rankings and
+  approvals at once.
+- `DongEtAl2026consent`, `HalpernProcacciaSuksompong2025`, `ChooiEtAl2026`: §4.5 and §8.3, threshold
+  concepts, proportional veto with approval ballots, the veto core for generated statements.
+- `IanovskiKondratev2020ext` (extended version of `IanovskiKondratev2021`): §5.2 and §8.3, its
+  Proposition 15, no rule selecting from the veto core is independent of clones.
+- `Wendel1962`: §3.4, after Prop. 2, the exact probability of deadlock for symmetric ideal points.
+- `MatteiWalsh2013` (already cited): §7.3, the Debian ballots of PrefLib.
 
 **Impossibility, majority and stability**
 - `Arrow1951`, `Gibbard1973`, `Satterthwaite1975`: §3.1, manipulation is unavoidable.
@@ -45,7 +57,7 @@ The sources of the note, grouped by theme, with how each is used.
 
 **Compromise rules and proportional veto**
 - `Mueller1978`, `Moulin1981`, `Moulin1982`, `Moulin1983`, `IanovskiKondratev2021`, `KondratevIanovski2024`:
-  §2.4, §4.4, §5.2, App. B (Lemma 9).
+  §2.4, §4.4, §5.2, App. B (Lemma 10).
 - `BramsKilgour2001`, `SertelYilmaz1999`, `HurwiczSertel1999`, `Anbarci1993`, `BarberaCoelho2017`,
   `BarberaCoelho2022`, `LaslierNunezSanver2021`, `CaillouxNapolitanoSanver2022`: §4.4.
 

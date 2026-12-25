@@ -234,6 +234,19 @@ def approval(e):
     return argmax_set(e.acc.sum(0))
 
 
+def pav(e):
+    """Preference approval voting (Brams and Sanver, 2009, as stated by Kamwa, 2023): if at most one option is
+    approved by a majority (more than half of the voters), the approval winner; if two or more are, the one
+    among them that beats each of the others in pairwise majority; if there is none (a cycle), the approval
+    winner among them."""
+    s = e.acc.sum(0)
+    majority_approved = np.flatnonzero(s > e.n / 2)
+    if len(majority_approved) <= 1:
+        return argmax_set(s)
+    cw = condorcet_winner(e, majority_approved)
+    return [cw] if cw is not None else argmax_set(s, majority_approved)
+
+
 def majority_judgment(e):
     """Majority Judgment (Balinski and Laraki, 2007) with the majority gauge: the lower median grade, then
     +p if the share p of grades above it exceeds the share q below it, else -q."""
@@ -399,6 +412,7 @@ SIMPLE = {
     "Borda": borda_rule,
     "IRV": irv,
     "Approval": approval,
+    "PAV": pav,
     "Majority Judgment": majority_judgment,
     "Copeland": copeland,
     "Minimax": minimax,
@@ -412,7 +426,9 @@ SIMPLE = {
 QVC_THETAS = {"QVC individual": "1/n", "QVC 10%": 0.10, "QVC 25%": 0.25, "QVC 33%": 1 / 3, "QVC 50%": 0.50}
 RULES = (["Plurality", "IRV", "Borda", "Approval", "Majority Judgment", "Copeland", "Minimax", "Schulze",
           "Ranked Pairs", "Split Cycle", "Fallback", "Fallback (impasse)", "Majoritarian compromise",
-          "Sequential veto", "Unanimity", "PVC + Schulze"] + list(QVC_THETAS))
+          "Sequential veto", "Unanimity", "PVC + Schulze"] + list(QVC_THETAS) + ["PAV"])
+# PAV is appended last: experiments.work_clones draws one random option per rule in this order, so appending
+# keeps every earlier draw, and every number published before PAV was added, unchanged.
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -559,6 +575,35 @@ def check(reps=400, seed=1):
     report("QVC: winner vetoed by fewer than theta*n if any option is (Prop. 5)", bad_acc, reps)
     report("QVC: Condorcet winner of the admissible options wins (Prop. 6)", bad_cw, reps)
     report("QVC: independent of clones that share veto marks (Prop. 7)", bad_clone, reps)
+
+    # 5. QVC(1/2) and preference approval voting (Proposition 9): the admissible set of QVC(1/2) is the set of
+    # options approved by a majority; the two rules agree unless those options form a majority cycle, where PAV
+    # takes the most approved of them and QVC stays within their Smith set
+    bad_set = bad_agree = bad_cycle = cycles = 0
+    for _ in range(reps):
+        e = random_election(rng, int(rng.integers(3, 40)), int(rng.integers(2, 8)), ties=rng.random() < 0.3)
+        s, v = e.acc.sum(0), e.vetoes()
+        maj = np.flatnonzero(s > e.n / 2)
+        bad_set += not np.array_equal(maj, np.flatnonzero(v < e.n / 2 - 1e-9))
+        q, p = set(qvc(e, 0.5)[0]), set(pav(e))
+        if len(maj) <= 1 or condorcet_winner(e, maj) is not None:
+            bad_agree += not q <= p                      # equal, except that QVC breaks approval ties by Schulze
+        else:
+            cycles += 1
+            bad_cycle += not (q <= set(smith_set(e, maj)) and p <= set(maj))
+    report("PAV: majority-approved options = admissible options of QVC(1/2)", bad_set, reps)
+    report("PAV = QVC(1/2) without a cycle among them (Prop. 9)", bad_agree, reps)
+    report(f"... in a cycle ({cycles} cases): QVC in their Smith set, PAV among them", bad_cycle, max(cycles, 1))
+    # Proposition 9(iii): 4 voters A > B approve both, 3 voters B > A approve B only. PAV and QVC(1/2) elect A.
+    # Clone A into A1, A2, A3 (same approval marks) ranked in a cycle: PAV elects B, QVC(1/2) a clone of A.
+    e = Election(np.array([[2, 1]] * 4 + [[1, 2]] * 3, float), np.array([[True, True]] * 4 + [[False, True]] * 3))
+    cyc = [(3, 2, 1), (3, 2, 1), (1, 3, 2), (2, 1, 3)]          # A1 > A2 > A3, A2 > A3 > A1, A3 > A1 > A2
+    rows = [[*(c + 10 for c in cyc[i]), 1] for i in range(4)] + [[*cyc[k], 10] for k in (0, 2, 3)]
+    acc = np.array([[True] * 4] * 4 + [[False, False, False, True]] * 3)
+    e2 = Election(np.array(rows, float), acc)
+    good = (pav(e) == [0] and qvc(e, 0.5)[0] == [0] and pav(e2) == [3] and set(qvc(e2, 0.5)[0]) <= {0, 1, 2}
+            and condorcet_winner(e2, [0, 1, 2, 3]) is None)
+    report("PAV: not clone-independent with shared marks; QVC(1/2) is (Prop. 9)", int(not good), 1)
     return ok
 
 
