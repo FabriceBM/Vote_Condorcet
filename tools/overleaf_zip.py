@@ -43,7 +43,7 @@ Choose the main document in Menu > Settings > Main document, compiler pdfLaTeX:
 
 | Main document | Output |
 |---|---|
-| `main.tex` | The note, "Voting for a consensus with veto rights" (about 36 pages) |
+| `main.tex` | The note, "Voting for a consensus with veto rights" |
 | `summaries/en/executive/executive-summary_en.tex` | Executive summary, English (2 pages) |
 | `summaries/fr/executive/synthese_fr.tex` | Synthèse, français (2 pages) |
 | `presentations/Research-seminar/Research-seminar_VotingWithVetoes.tex` | Research seminar slides, English (Beamer) |
