@@ -15,12 +15,18 @@ Register of every data file the note uses. Only public data enter the analysis. 
 | Licence | GNU GPL v3 (the repository's licence). This is why the files are not committed here: the repository holds only our aggregate results |
 | Download | `python3 simulations/python/fetch_data.py` (sparse git clone into a new temporary directory, copy into `data/raw/preflib-00002-debian-03f5a88/`, SHA-256 check) |
 | Used by | `simulations/python/real_ballots.py`, which writes `outputs/tables/real_ballots` and `real_vetoes` (Section 7.3 of the note) |
-| Why not www.preflib.org or www.debian.org | Neither host is reachable from the project's cloud environment. The GitHub repository is PrefLib's own source for the site |
+| Why not www.preflib.org or www.debian.org | When the files were chosen (24 Dec. 2026), neither host was reachable from the project's cloud environment. The GitHub repository is PrefLib's own source for the site. www.debian.org has since been reached: its tally sheets hold the same ballots with their ties (`checks.md`, check 7) |
 
 ### How the ballots are read
 
-- **Unranked options** are tied at the bottom of the ballot. This is PrefLib's own reading (the `.toc` files).
-  Whether Debian's count reads them the same way is to be checked in §A.5 of its constitution.
+- **Unranked options** are tied at the bottom of the ballot. This is PrefLib's own reading (the `.toc` files),
+  and Debian's: §A.5 of its constitution (v1.9) says "Ranked options are considered preferred to all unranked
+  options. Voters may rank options equally. Unranked options are considered to be ranked equally with one
+  another."
+- **Equal ranks are lost in the PrefLib files.** Debian's ballots allow two options the same rank; PrefLib
+  broke every such tie by option number, the lower number first (`checks.md`, check 7). This changes the
+  Condorcet winner of 2003 and 2006. Whether §7.3 keeps these files is the author's decision
+  (`../manuscript/author-tasks.md`).
 - **Veto line, main reading:** a voter vetoes every candidate they do not rank strictly above the default
   option.
 - **Veto line, sensitivity:** a voter vetoes only the candidates they rank strictly below the default; a
@@ -34,5 +40,5 @@ Register of every data file the note uses. Only public data enter the analysis. 
 
 - The **general resolution votes** of Debian, which are closer to a group decision than the leader elections
   and often have several proposals, are not in PrefLib. They are on www.debian.org/vote/.
-- **Debian's official tallies**, to check the PrefLib files against, are on www.debian.org/vote/<year>/. Both
-  need `www.debian.org` in the environment's allowed hosts.
+- **Debian's official tallies**, on www.debian.org/vote/<year>/: read by `tools/check_debian_results.py` for
+  check 7, not used by the tables. The general resolutions need `www.debian.org` too.

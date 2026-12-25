@@ -1,6 +1,6 @@
 # Reference checks
 
-Has the bibliography of the note (`../../manuscript/references.bib`, 107 entries since Dec. 2026) been verified, and how?
+Has the bibliography of the note (`../../manuscript/references.bib`, 107 entries since Dec. 2026) been verified, and how? Last check: 25 Dec. 2026, all 107 confirmed.
 
 | File | Check |
 |---|---|
@@ -18,6 +18,21 @@ Has the bibliography of the note (`../../manuscript/references.bib`, 107 entries
 October are flagged again for the same reasons (table below). Two web documents could not be reached from
 the cloud environment of that day: RFC 7282 (www.rfc-editor.org) and the Debian constitution
 (www.debian.org). Both were confirmed in October; nothing suggests they changed.
+
+## Fourth check (25 Dec. 2026)
+
+| File | Check |
+|---|---|
+| `2026-12-25_official-records.md`, `.csv` | All 107 entries again, by `../../tools/check_references.py`, now with www.rfc-editor.org and www.debian.org reachable. The script's User-Agent no longer names the project |
+
+**Result: 81 match, 21 minor**, and the 5 entries confirmed by hand in October, flagged again for the same
+reasons (table below). **RFC 7282 and the Debian constitution, which failed on 24 Dec. only because their
+hosts were blocked, match**: each page carries its title. Nothing else moved.
+
+A first run the same day put Bouton et al. (2018) at "differs" (year 2017 against 2018). Its Crossref query
+had timed out, and the script fell back to OpenAlex, which dates the article by its online release. Crossref,
+queried again, confirms the entry: *Journal of Political Economy* 126(1): 107–149, February 2018. The second
+run, kept here, matches it.
 
 ## Result of the second check (22 Oct. 2026)
 
