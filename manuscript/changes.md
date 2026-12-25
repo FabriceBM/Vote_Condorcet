@@ -40,7 +40,8 @@ What changed in the note:
 - **Declarations**: an AI-use statement, to be completed by the authors.
 - **Bibliography**: 9 entries added (107); 3 DOIs found for entries that had none
   (`../literature/reference-checks/2026-12-24_doi-sweep.md`); all entries checked again against their
-  records.
+  records. *25 Dec.:* checked once more, with the two web documents out of reach the day before (RFC 7282,
+  the Debian constitution); every entry is confirmed (`../literature/reference-checks/README.md`).
 
 ## v0.1.1, 22 Oct. 2026: the bibliography checked against the official records
 

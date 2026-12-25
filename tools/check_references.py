@@ -47,7 +47,7 @@ from concept_map import detex, read_bib, split_authors            # noqa: E402
 
 BIB = "manuscript/references.bib"
 OUT_DIR = "literature/reference-checks"
-UA = "Vote_Condorcet reference check (https://github.com/FabriceBM/Vote_Condorcet)"
+UA = "reference-check/1.0 (python-urllib)"   # a generic client name: no project, no person
 WEB = {   # web documents: url, text the page must contain
     "Resnick2014rfc7282": ("https://www.rfc-editor.org/rfc/rfc7282.txt", "On Consensus and Humming in the IETF"),
     "Debian2024constitution": ("https://www.debian.org/devel/constitution", "Constitution for the Debian Project"),
@@ -59,7 +59,9 @@ REPOSITORY = {   # articles with no DOI: the record of the author's institutiona
 }
 
 
-def get(url, accept="application/json", tries=3):
+def get(url, accept="application/json", tries=5):
+    """(HTTP status, body, final URL); 0 for a network error. Only 404 is final at once: other errors, such as
+    a rate limit, are retried after 2, 4, 6 and 8 seconds."""
     for k in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
@@ -141,7 +143,9 @@ def compare(e, r):
 def check_doi(key, e):
     doi = e["doi"].strip()
     code, body, _ = get("https://api.crossref.org/works/" + urllib.parse.quote(doi))
-    if code != 200:
+    if code not in (200, 404):          # Crossref did not answer: say so, rather than take another record
+        return f"Crossref unreachable (HTTP {code})", [], {"doi": doi}
+    if code == 404:
         # not a Crossref DOI: DataCite registers arXiv's (10.48550/arXiv...), then OpenAlex
         code3, body3, _ = get("https://api.datacite.org/dois/" + urllib.parse.quote(doi))
         if code3 == 200:
@@ -357,7 +361,8 @@ def oj_page_has(manifestation, label, heading):
         return "not checked: pdftotext not installed"
     with tempfile.TemporaryDirectory() as tmp:
         pdf = os.path.join(tmp, "oj.pdf")
-        req = urllib.request.Request(manifestation + "/DOC_1", headers={"User-Agent": UA})
+        url = re.sub(r"^http://", "https://", manifestation) + "/DOC_1"   # the record gives http://; a proxy
+        req = urllib.request.Request(url, headers={"User-Agent": UA})       # may carry HTTPS only
         try:
             with urllib.request.urlopen(req, timeout=120) as resp, open(pdf, "wb") as fh:
                 fh.write(resp.read())

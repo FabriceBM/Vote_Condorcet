@@ -19,6 +19,26 @@ October are flagged again for the same reasons (table below). Two web documents 
 the cloud environment of that day: RFC 7282 (www.rfc-editor.org) and the Debian constitution
 (www.debian.org). Both were confirmed in October; nothing suggests they changed.
 
+## Fourth check (25 Dec. 2026)
+
+| File | Check |
+|---|---|
+| `2026-12-25_official-records.md`, `.csv` | All 107 entries again, by `../../tools/check_references.py`, from an environment that reaches www.rfc-editor.org and www.debian.org |
+
+**Result:** 81 match and 21 minor. The two web documents that could not be reached on 24 Dec. now match:
+RFC 7282 at www.rfc-editor.org and the Debian constitution at www.debian.org, each page carrying its title.
+Every other entry has the status it had on 24 Dec., the 5 confirmed by hand included (table below). No
+entry of `references.bib` changed.
+
+Three changes to the script, none to what it compares:
+- its requests carry a generic client name, with no project or person in it;
+- it asks for the Official Journal page over HTTPS: the EU record gives an `http://` link, which a proxy
+  that carries only HTTPS cannot follow;
+- it takes another record (DataCite, then OpenAlex) only when Crossref answers that it has none (HTTP 404).
+  Before, any Crossref error did: in the first two runs of the day, two or three entries, different each
+  time, were matched against OpenAlex after a Crossref error, and OpenAlex dates some articles by their online
+  version. An error is now retried and, if it persists, reported as such. The report is from the third run.
+
 ## Result of the second check (22 Oct. 2026)
 
 **All 98 entries are confirmed by their official record.** 93 automatically; 5 by hand, among them Kemeny
@@ -96,6 +116,6 @@ the note attributes to it: that rests on the abstracts and on the first check's 
 python3 tools/check_references.py
 ```
 
-It needs api.crossref.org, doi.org, api.openalex.org, export.arxiv.org, www.loc.gov, publications.europa.eu,
-authors.library.caltech.edu, researchonline.lse.ac.uk and the document sites; `pdftotext` (poppler) for the
-Official Journal page check.
+It needs api.crossref.org, doi.org, api.datacite.org, api.openalex.org, export.arxiv.org, www.loc.gov,
+publications.europa.eu, authors.library.caltech.edu, researchonline.lse.ac.uk and the sites of the two web
+documents (www.rfc-editor.org, www.debian.org); `pdftotext` (poppler) for the Official Journal page check.
