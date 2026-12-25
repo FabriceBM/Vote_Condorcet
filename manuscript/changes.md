@@ -34,10 +34,14 @@ What changed in the note:
 - **Real ballots** (§7.3): eight Debian votes from PrefLib. QVC(1/3) and QVC(1/2) elect the Condorcet
   winner in all eight; QVC(1/4) differs in three (one runner-up, two defaults); unanimity keeps the default
   in all eight. The candidate labels of two PrefLib files are still to be checked (`../data/checks.md`).
+  *Checked on 25 Dec.:* the labels are right, but PrefLib's files break the ties of Debian's ballots, which
+  changes the Condorcet winner in 2003 and 2006 (`../data/checks.md`, check 7). No table changed; which
+  ballots §7.3 uses is the author's decision (`author-tasks.md`, §1).
 - **Declarations**: an AI-use statement, to be completed by the authors.
 - **Bibliography**: 9 entries added (107); 3 DOIs found for entries that had none
   (`../literature/reference-checks/2026-12-24_doi-sweep.md`); all entries checked again against their
-  records.
+  records. *25 Dec.:* checked once more, with the two web documents out of reach the day before (RFC 7282,
+  the Debian constitution); every entry is confirmed (`../literature/reference-checks/README.md`).
 
 ## v0.1.1, 22 Oct. 2026: the bibliography checked against the official records
 

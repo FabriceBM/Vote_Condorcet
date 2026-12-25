@@ -13,6 +13,7 @@ draft v0.1 to a version that can be circulated. Tick tasks off in the pull reque
 | [ ] | Decide whether the status quo is protected (a Debian-style ratio) for the intended use case | §6.5 |
 | [ ] | Decide on the revision round (on or off; its length) | §6.6 |
 | [ ] | Decide the target: an internal note, a working paper, or a journal | below, §4 |
+| [ ] | **Which Debian ballots §7.3 uses.** PrefLib's files are Debian's ballots with every tie between ranked options broken in favour of the option listed first: 3% to 44% of the ballots of the seven leader elections; the logo vote has no tie. In 2003 and 2006 this changes the Condorcet winner, which is not Debian's (`../data/checks.md`, check 7). Options: **(a), recommended:** read Debian's own tally sheets for all eight votes, keeping the ties as Debian counts them (§A.5); `fetch_data.py` and `real_ballots.py` change, the tables are rerun and the moves logged in `changes.md`. A preview run on 25 Dec. (not committed) leaves the verdicts on θ = 1/3, 1/2 and 1/4 unchanged, but moves the veto shares of Table 10 and some plurality, Borda and approval cells of Table 9, so the numbers quoted in §7.3 must be updated. (b) Keep PrefLib's files, say in §7.3 that they break Debian's ties, and drop 2003 and 2006; the five other leader elections still differ from Debian's ballots. (c) Keep all eight files, with that caveat. In each case the caveat of §7.3, "not yet been checked against Debian's official results", must be rewritten | §7.3, `../data/` |
 
 ## 2. Checks
 
@@ -24,13 +25,14 @@ draft v0.1 to a version that can be circulated. Tick tasks off in the pull reque
 | [x] | Check that Debian's 3:1 ratio for constitutional amendments is unchanged in constitution v1.9 | Confirmed on debian.org, 22 Oct. 2026: "Amend this constitution, provided they agree with a 3:1 majority"; default option "None of the above"; quorum 3Q |
 | [ ] | Proofread the propositions and proofs (Appendix A), in particular Proposition 2(ii), Lemma 10 and the new Proposition 9 | |
 | [ ] | Look up Regenwetter et al. (2006) on Cambridge Core in a browser: does the book have a DOI? Its site blocks automated searches (`../literature/reference-checks/2026-12-24_doi-sweep.md`) | www.cambridge.org |
-| [ ] | Check the Debian files against Debian's official results, 2003 and 2006 first: their Condorcet winners may carry the wrong names (`../data/checks.md`, check 7). Needs www.debian.org in the environment, or a check by hand | www.debian.org/vote/ |
+| [x] | Check the Debian files against Debian's official results, 2003 and 2006 first: their Condorcet winners may carry the wrong names (`../data/checks.md`, check 7). Needs www.debian.org in the environment, or a check by hand | Done 25 Dec. 2026 with `../tools/check_debian_results.py`: the names are right in all eight files, but the ballots are Debian's with their ties broken, which changes the winner in 2003 (Michlmayr won) and 2006 (Towns won). Decision in §1 |
 | [ ] | Read in full the prior work added in Dec. 2026: Ianovski & Kondratev, arXiv v4 (its Proposition 15 answers the old open question of §8.3), Dong et al. (2026), Kamwa (2023), Brams & Sanver (2009) | `../literature/reference-checks/2026-12-24_doi-sweep.md` |
 
 ## 3. Extensions, by value
 
 1. **Real ballots.** Done for the eight Debian votes of PrefLib (§7.3, `real_ballots.py`). Next:
-   Debian's general resolutions, which set several proposals against each other (need www.debian.org), and
+   Debian's general resolutions, which set several proposals against each other (on www.debian.org, allowed in
+   the project's cloud environment since Dec. 2026; their tally sheets have the format of the leader elections'), and
    other PrefLib sets with a default option or an approval line.
 2. **Robustness of the simulation:**
    - 1, 3 and 5 dimensions;
